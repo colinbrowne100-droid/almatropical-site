@@ -3,5 +3,6 @@
 set -e
 cd "$(dirname "$0")/.."
 python3 tools/pre_publish_check.py
-git subtree push --prefix site origin gh-pages
+# gh-pages is a generated copy of site/, so it is overwritten each time
+git push --force origin "$(git subtree split --prefix site)":gh-pages
 echo "Published. The live site updates in about a minute: https://almatropical.ie/"

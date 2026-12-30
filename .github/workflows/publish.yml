@@ -22,4 +22,5 @@ jobs:
           git config user.name "site publisher"
           git config user.email "actions@users.noreply.github.com"
           git subtree split --prefix site -b _publish
-          git push origin _publish:gh-pages
+          # gh-pages is a generated copy of site/, so it is overwritten each time
+          git push --force origin _publish:gh-pages
