@@ -31,7 +31,7 @@ for path, rule in F['pages'].items():
         n = t.count(ph)
         if n: warns.append(f'{path}: {n} x "{ph}"')
     for l in re.findall(r'(?:href|src)="([^"#]+)"', body):
-        if l.startswith(('mailto:', 'tel:')): continue
+        if l.startswith(('mailto:', 'tel:', 'data:')): continue
         hrefs.add(l if l.startswith('http') else BASE + l)
 for l in sorted(hrefs):
     code, _ = fetch(l)
